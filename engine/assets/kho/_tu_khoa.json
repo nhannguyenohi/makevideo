@@ -3609,5 +3609,12 @@
    "giấy"
   ],
   "may_ve": 1
+ },
+ "ve_banh_sinh_nhat": {
+  "ten": "bánh sinh nhật",
+  "tu_khoa": [
+   "bánh sinh nhật"
+  ],
+  "may_ve": 1
  }
 }
