@@ -3616,5 +3616,13 @@
    "bánh sinh nhật"
   ],
   "may_ve": 1
+ },
+ "ve_may_tinh_quyen_sach": {
+  "ten": "máy tính và quyển sách",
+  "tu_khoa": [
+   "máy tính",
+   "quyển sách"
+  ],
+  "may_ve": 1
  }
 }
