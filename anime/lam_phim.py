@@ -6,7 +6,9 @@ python anime/lam_phim.py --ghep tam out            ghép hình + tiếng -> out/
 FAKE_TTS=1: thử nhanh không cần giọng."""
 import base64, glob, json, os, re, subprocess, sys, threading, time, traceback, unicodedata
 import numpy as np
-O = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(O, '..', 'ke_chuyen'))
+O = os.path.dirname(os.path.abspath(__file__))
+if O not in sys.path: sys.path.insert(0, O)
+sys.path.insert(0, os.path.join(O, '..', 'ke_chuyen'))
 from playwright.sync_api import sync_playwright
 FF = os.environ.get('FFMPEG', 'ffmpeg'); FPS = 24; KHUC = float(os.environ.get('GIAY_KHUC', '6'))
 log = lambda *a: print(*a, flush=True)
@@ -18,8 +20,8 @@ def mo(p):
     try: b = p.chromium.launch(args=a, env=mt)
     except Exception: b = p.chromium.launch(args=a, env=mt, channel='chrome')
     pg = b.new_page(); pg.set_default_timeout(0); loi = []; pg.on('pageerror', lambda e: loi.append(str(e))); pg.goto(f'file://{O}/phim.html'); pg.evaluate('san()'); return b, pg, loi
-DOC = "([s,o])=>{window.kb=docKB(s,o);return{ten:kb.ten,kieu:kb.kieu,nhac:kb.nhac,loi:kb.loi,bao:kb.bao,bai:kb.bai,canh:kb.canh.length}}"
-def tuy(job): return {'kieu': job.get('che', ''), 'giongKe': job.get('giong_ke') or None}
+DOC = "([s,o])=>{window.kb=docKB(s,o);return{ten:kb.ten,kieu:kb.kieu,ngonNgu:kb.ngonNgu,giongAnh:kb.giongAnh,tocDo:kb.tocDo,nhac:kb.nhac,loi:kb.loi,bao:kb.bao,bai:kb.bai,canh:kb.canh.length}}"
+def tuy(job): return {'kieu': job.get('che', ''), 'giongKe': job.get('giong_ke') or None, 'giongAnh': job.get('giong_anh') or None, 'tocDo': job.get('toc_do') or None}
 def nhanh(x, k, sr): return np.frombuffer(subprocess.run([FF, '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={k}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32).copy()
 def giong(job, tam):
     import dung_phim as D
@@ -27,8 +29,12 @@ def giong(job, tam):
     with sync_playwright() as p:
         b, pg, loi = mo(p); kb = pg.evaluate(DOC, [job['script'], tuy(job)]); log('Phim:', kb['ten'], len(kb['loi']), 'câu. Lưu ý:', kb['bao'], loi)
         if not kb['loi']: raise RuntimeError('Kịch bản chưa có câu nào để đọc. Hãy xem kịch bản mẫu.')
-        G, kt = D.doc_giong(kb['loi'], tam)
-        if kb['kieu'] == 'ke': G = [nhanh(x, 1.08, D.SR) for x in G]
+        if kb.get('ngonNgu') == 'en':
+            import giong_anh as GA
+            G, kt = GA.doc_giong_anh(kb['loi'], tam, accent=kb.get('giongAnh', 'us'), speed=kb.get('tocDo', 0.88))
+        else:
+            G, kt = D.doc_giong(kb['loi'], tam)
+        if kb['kieu'] == 'ke' and kb.get('ngonNgu') != 'en': G = [nhanh(x, 1.08, D.SR) for x in G]
         dai = [round(len(x) / D.SR, 3) for x in G]; tl = pg.evaluate("d=>{const t=dungKB(kb,d);return{T:t.T,noi:t.noi,am:t.am,shots:t.shots.map(s=>({t0:s.t0,t1:s.t1,co:s.co})),canh:t.canh.map(c=>({t0:c.t0,t1:c.t1,amb:c.amb}))}}", dai)
         w, env = D.tron_tieng(tl, G, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam)
         subprocess.run([FF, '-v', 'error', '-y', '-i', w, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', f'{tam}/tieng.m4a'], check=True)

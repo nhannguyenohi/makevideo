@@ -12,7 +12,7 @@ Trang này dành cho người muốn **tự dựng một bản cho mình**, ho�
 
 | Mục trên trang | Loại video | Máy dựng |
 |---|---|---|
-| **Anime** | Phim vẽ kiểu anime: một người kể, nhiều vai nói chuyện, truyện cổ tích. Cảnh và nhân vật vẽ hoàn toàn bằng code | `anime/` |
+| **Anime** | Phim vẽ kiểu anime: một người kể, nhiều vai nói chuyện, truyện cổ tích, **hội thoại tiếng Anh tiểu học** (giọng Anh/Mỹ dễ nghe, phụ đề song ngữ). Cảnh và nhân vật vẽ hoàn toàn bằng code | `anime/` |
 | **Kịch tính** | Phim ngắn nhiều tập kiểu tổng tài, trọng sinh | `tong_tai/` |
 | **Kể chuyện** | Phim người que, phim nền tranh | `ke_chuyen/` |
 | **Vẽ tay** | Bàn tay vẽ từng nét lên bảng, hợp video kiến thức | `engine/` |

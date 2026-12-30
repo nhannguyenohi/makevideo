@@ -1,0 +1,19 @@
+TÊN: What's in Your School Bag
+NGÔN NGỮ: en
+GIỌNG: us
+TỐC ĐỘ: 0.88
+NHẠC: tươi
+VAI: Tom = bé trai tiểu học; Lily = bé gái tiểu học
+
+CẢNH: lớp học, sáng | Tom, Lily
+Tom (cười, vẫy tay): Good morning, Lily! | Chào buổi sáng, Lily!
+Lily (cười): Good morning, Tom! How are you today? | Chào buổi sáng, Tom! Hôm nay cậu khỏe không?
+Tom (mừng rỡ): I'm great, thank you! Look at my new bag. | Mình rất khỏe, cảm ơn! Nhìn cặp sách mới của mình này.
+Lily (ngạc nhiên): Wow, it's blue and very big! What is inside? | Ôi, nó màu xanh và to lắm! Bên trong có gì thế?
+Tom (cười): I have three books and a pencil case. | Mình có ba quyển sách và một hộp bút.
+Lily (suy nghĩ): Do you have a ruler? | Cậu có thước kẻ không?
+Tom (gật đầu): Yes, I do! Here you are. | Có chứ! Của cậu đây.
+Lily (cười): Thank you so much, Tom! | Cảm ơn cậu nhiều lắm, Tom!
+Tom (cười, vẫy tay): You're welcome! Let's read our book. | Không có gì! Mình cùng đọc sách nhé.
+
+KẾT: What's in your school bag? | Trong cặp sách của em có gì?

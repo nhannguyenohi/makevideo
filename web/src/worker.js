@@ -447,7 +447,7 @@ export default {
         if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
         if (script.length > 40000 || script.split(/^VẼ (?:ĐỒ|CẢNH|NGƯỜI)/m)[0].length > 16000) return err('Kịch bản quá dài. Kiểu này dựng tối đa khoảng 8 phút, hãy chia thành nhiều phần.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').slice(0, 30) });
+        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich', 'tieng_anh'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').slice(0, 30), giong_anh: ['', 'us', 'uk'].includes(d.giong_anh) ? d.giong_anh : '', toc_do: d.toc_do ? Math.max(0.7, Math.min(1.15, Number(d.toc_do) || 0.88)) : 0 });
         const r = await gh(env, `/actions/workflows/${AM_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
         return json({ ok: true, id });
@@ -457,7 +457,7 @@ export default {
         const d = await req.json(), script = String(d.script || '');
         if (script.trim().length < 20 || script.length > 40000) return err('Kịch bản quá ngắn hoặc quá dài.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke' });
+        const job = JSON.stringify({ script, che: ['ke', 'duhoc', 'cotich', 'tieng_anh'].includes(d.che) ? d.che : 'ke', giong_anh: ['', 'us', 'uk'].includes(d.giong_anh) ? d.giong_anh : '', toc_do: d.toc_do ? Math.max(0.7, Math.min(1.15, Number(d.toc_do) || 0.88)) : 0 });
         const r = await gh(env, '/actions/workflows/xem-thu.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh vẽ thử (' + r.status + ').', 502);
         return json({ ok: true, id });

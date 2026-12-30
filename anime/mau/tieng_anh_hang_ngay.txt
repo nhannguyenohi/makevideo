@@ -1,0 +1,20 @@
+TÊN: After School Plans
+NGÔN NGỮ: en
+GIỌNG: uk
+TỐC ĐỘ: 0.85
+NHẠC: tươi
+VAI: Ben = bé trai tiểu học; Mia = bé gái tiểu học
+
+CẢNH: cổng trường, chiều | Ben, Mia
+Ben (cười, vẫy tay): Hi, Mia! School is over! | Chào Mia! Tan học rồi!
+Mia (cười): Hi, Ben! What are you doing after school? | Chào Ben! Tan học cậu định làm gì thế?
+Ben (mừng rỡ): I want to play football in the park. | Mình muốn đi đá bóng ở công viên.
+Mia (cười): That sounds fun! Can I come too? | Nghe vui quá! Mình đi cùng được không?
+Ben (gật đầu): Sure! Do you have your water bottle? | Được chứ! Cậu có mang chai nước không?
+Mia (gật đầu): Yes, it is in my bag. | Có, nó ở trong cặp của mình rồi.
+Ben (ngạc nhiên): Oh no, look at the dark clouds! | Ôi không, nhìn những đám mây đen kìa!
+Mia (buồn): Oh, maybe it will rain soon. | Ồ, có lẽ sắp mưa rồi.
+Ben (cười): That's okay! Let's draw pictures at my house. | Không sao đâu! Mình về nhà mình vẽ tranh nhé.
+Mia (mừng rỡ): Great idea! See you soon, Ben! | Ý hay đấy! Hẹn gặp lại cậu nhé, Ben!
+
+KẾT: Let's play together! | Chúng mình cùng chơi nhé!
