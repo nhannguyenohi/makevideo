@@ -3601,5 +3601,13 @@
    "gội đầu"
   ],
   "may_ve": 1
+ },
+ "ve_cay_but_to_giay": {
+  "ten": "cây bút và tờ giấy",
+  "tu_khoa": [
+   "bút",
+   "giấy"
+  ],
+  "may_ve": 1
  }
 }
