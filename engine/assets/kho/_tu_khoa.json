@@ -3631,5 +3631,12 @@
    "micro"
   ],
   "may_ve": 1
+ },
+ "ve_bo_hoa": {
+  "ten": "bó hoa",
+  "tu_khoa": [
+   "bó hoa"
+  ],
+  "may_ve": 1
  }
 }
